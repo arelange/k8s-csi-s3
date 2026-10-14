@@ -16,8 +16,3 @@ jobs:
 
     - name: Push Docker
       run: (echo '${{ secrets.GITHUB_TOKEN }}' | docker login --username ${{ github.repository_owner }} --password-stdin ghcr.io) && make push
-
-    - uses: "marvinpinto/action-automatic-releases@latest"
-      with:
-        repo_token: "${{ secrets.GITHUB_TOKEN }}"
-        prerelease: false
